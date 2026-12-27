@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-set-site-styles"
+description = "Enables the set_site_styles command without any pre-configured scope."
+commands.allow = ["set_site_styles"]
+
+[[permission]]
+identifier = "deny-set-site-styles"
+description = "Denies the set_site_styles command without any pre-configured scope."
+commands.deny = ["set_site_styles"]

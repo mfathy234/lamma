@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-set-tabs-dark"
+description = "Enables the set_tabs_dark command without any pre-configured scope."
+commands.allow = ["set_tabs_dark"]
+
+[[permission]]
+identifier = "deny-set-tabs-dark"
+description = "Denies the set_tabs_dark command without any pre-configured scope."
+commands.deny = ["set_tabs_dark"]

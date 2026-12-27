@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-sharing-app"
+description = "Enables the sharing_app command without any pre-configured scope."
+commands.allow = ["sharing_app"]
+
+[[permission]]
+identifier = "deny-sharing-app"
+description = "Denies the sharing_app command without any pre-configured scope."
+commands.deny = ["sharing_app"]

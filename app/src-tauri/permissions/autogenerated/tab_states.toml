@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-tab-states"
+description = "Enables the tab_states command without any pre-configured scope."
+commands.allow = ["tab_states"]
+
+[[permission]]
+identifier = "deny-tab-states"
+description = "Denies the tab_states command without any pre-configured scope."
+commands.deny = ["tab_states"]

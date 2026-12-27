@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-show-mar3y"
+description = "Enables the show_mar3y command without any pre-configured scope."
+commands.allow = ["show_mar3y"]
+
+[[permission]]
+identifier = "deny-show-mar3y"
+description = "Denies the show_mar3y command without any pre-configured scope."
+commands.deny = ["show_mar3y"]

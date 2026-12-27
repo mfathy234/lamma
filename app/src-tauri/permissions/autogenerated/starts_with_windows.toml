@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-starts-with-windows"
+description = "Enables the starts_with_windows command without any pre-configured scope."
+commands.allow = ["starts_with_windows"]
+
+[[permission]]
+identifier = "deny-starts-with-windows"
+description = "Denies the starts_with_windows command without any pre-configured scope."
+commands.deny = ["starts_with_windows"]

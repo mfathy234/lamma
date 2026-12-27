@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-mail-watch"
+description = "Enables the mail_watch command without any pre-configured scope."
+commands.allow = ["mail_watch"]
+
+[[permission]]
+identifier = "deny-mail-watch"
+description = "Denies the mail_watch command without any pre-configured scope."
+commands.deny = ["mail_watch"]

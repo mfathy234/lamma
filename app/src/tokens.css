@@ -1,0 +1,321 @@
+/*
+ * The whole look is tuned here. A theme is one hue for the surfaces and accent, plus two lights.
+ * Everything else is derived, so changing a number restyles the app in both modes.
+ */
+:root {
+  --radius: 14px;
+  --icon: 36px;
+  --rail: calc(48px + max(36px, var(--icon)));
+  --bar: 48px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Fonts, as a Latin and an Arabic one. style.rs gives the websites the same pairs. */
+:root { --font: "Lamma geist", "Lamma ar readex-pro", "Segoe UI", sans-serif; }
+
+/* Where the light starts; it changes sides with the writing direction. */
+:root { --near: 0%; }
+[dir="rtl"] { --near: 100%; }
+
+[data-theme] {
+  --ambient:
+    radial-gradient(60vh 46vh at var(--near) 0%, var(--lamp-a), transparent),
+    radial-gradient(50vh 60vh at var(--near) 100%, var(--lamp-b), transparent);
+  --dock: transparent; --page: var(--sheet); --card: transparent; --card-edge: transparent; --needs: var(--ink);
+}
+[data-theme="first-light"] { --h: 185; --light-a: 75; --light-b: 178; --glow: 0.11; }
+[data-theme="night-orbit"] { --h: 262; --light-a: 225; --light-b: 270; --glow: 0.12; }
+[data-theme="paper-fold"] { --h: 48; --light-a: 70; --light-b: 28; --glow: 0.1; }
+
+/* Warm light turns muddy brown on dark surfaces, so dark modes move it. */
+[data-theme="first-light"][data-mode="dark"] { --light-a: 215; --glow: 0.07; }
+[data-theme="paper-fold"][data-mode="dark"] { --light-a: 40; --glow: 0.075; }
+
+[data-mode="light"] {
+  color-scheme: light;
+  --chrome: oklch(0.925 0.014 var(--h));
+  --sheet: oklch(0.99 0.003 var(--h));
+  --raised: oklch(0.955 0.007 var(--h));
+  --hover: oklch(0.25 0.03 var(--h) / 0.055);
+  --line: oklch(0.25 0.03 var(--h) / 0.1);
+  --ink: oklch(0.235 0.018 var(--h));
+  --muted: oklch(0.49 0.018 var(--h));
+  --accent: oklch(0.49 0.1 var(--h));
+  --on-accent: oklch(0.99 0 0);
+  --bad: oklch(0.5 0.17 25);
+  --glass: oklch(0.99 0.004 var(--h) / 0.78);
+  --lamp-a: oklch(0.86 var(--glow) var(--light-a));
+  --lamp-b: oklch(0.88 calc(var(--glow) * 0.6) var(--light-b));
+  --shade: oklch(0.3 0.04 var(--h) / 0.16);
+}
+[data-mode="dark"] {
+  color-scheme: dark;
+  --chrome: oklch(0.165 0.014 var(--h));
+  --sheet: oklch(0.21 0.013 var(--h));
+  --raised: oklch(0.265 0.015 var(--h));
+  --hover: oklch(0.95 0.02 var(--h) / 0.065);
+  --line: oklch(0.95 0.02 var(--h) / 0.1);
+  --ink: oklch(0.96 0.006 var(--h));
+  --muted: oklch(0.735 0.016 var(--h));
+  --accent: oklch(0.82 0.1 var(--h));
+  --on-accent: oklch(0.2 0.03 var(--h));
+  --bad: oklch(0.76 0.13 25);
+  --glass: oklch(0.255 0.016 var(--h) / 0.78);
+  --lamp-a: oklch(0.42 var(--glow) var(--light-a));
+  --lamp-b: oklch(0.4 var(--glow) var(--light-b));
+  --shade: oklch(0.08 0.01 var(--h) / 0.5);
+}
+/*
+ * Lantern, the default: Dawsha's theme of the same name, with its exact colours. The page is glass
+ * over one lit ground. The key light is mint; when chats wait, an orange light joins it.
+ */
+[data-theme="lantern"][data-mode="dark"] {
+  --chrome: #0b0d0c; --sheet: #111413; --raised: #202422; --ink: #ecefec; --muted: #abb4ae;
+  --accent: #34d399; --on-accent: #06281c; --bad: #fc9c9c; --needs: #f59a55;
+  --hover: rgb(255 255 255 / .06); --line: rgb(255 255 255 / .08); --glass: rgb(30 34 32 / .94); --shade: rgb(0 0 0 / .4);
+  --dock: rgb(12 14 13 / .62); --page: transparent; --card: rgb(24 28 27 / .52); --card-edge: rgb(255 255 255 / .07);
+  --lamp-a: rgb(47 191 138 / .3); --lamp-b: rgb(240 138 60 / .2);
+  --key: 47 191 138; --key-a: .2; --second: 240 138 60; --second-a: .18; --fill: 224 164 88; --fill-a: .1;
+}
+[data-theme="lantern"][data-mode="light"] {
+  --chrome: #dce2dd; --sheet: #f3f5f2; --raised: #e4e9e4; --ink: #141a17; --muted: #4c5650;
+  --accent: #0b7a53; --on-accent: #ffffff; --bad: #a31f1f; --needs: #8a4000;
+  --hover: rgb(16 32 26 / .06); --line: rgb(16 32 26 / .1); --glass: rgb(250 252 250 / .94); --shade: rgb(30 50 40 / .2);
+  --dock: rgb(255 255 255 / .42); --page: transparent; --card: rgb(255 255 255 / .58); --card-edge: rgb(255 255 255 / .8);
+  --lamp-a: rgb(24 168 116 / .25); --lamp-b: rgb(232 133 58 / .2);
+  --key: 24 168 116; --key-a: .18; --second: 232 133 58; --second-a: .18; --fill: 233 178 92; --fill-a: .12;
+}
+[data-theme="lantern"] {
+  --corner: radial-gradient(46% 42% at 100% 100%, rgb(var(--key) / calc(var(--key-a) * .33)), transparent);
+  --ambient:
+    radial-gradient(58% 64% at 60% 2%, rgb(var(--key) / var(--key-a)), rgb(var(--key) / calc(var(--key-a) * .45)) 42%, transparent),
+    radial-gradient(36% 56% at var(--near) 0%, rgb(var(--fill) / var(--fill-a)), transparent), var(--corner);
+}
+[data-needs][data-theme="lantern"] {
+  --ambient:
+    radial-gradient(34% 34% at 30% 22%, rgb(var(--second) / var(--second-a)), rgb(var(--second) / calc(var(--second-a) * .4)) 45%, transparent),
+    radial-gradient(48% 60% at 78% 0%, rgb(var(--key) / var(--key-a)), rgb(var(--key) / calc(var(--key-a) * .45)) 42%, transparent), var(--corner);
+}
+/* Six newer looks: aurora light, pure greys, warm neutrals, a sunset, clear glass and one loud blue. */
+[data-theme="aurora"][data-mode="dark"] {
+  --chrome: #0b0d1a; --sheet: #121527; --raised: #1f2340; --ink: #eef0ff; --muted: #a9b0d3;
+  --accent: #a99bff; --on-accent: #160f3d; --bad: #ff9aa8; --needs: #ffb86b;
+  --hover: rgb(255 255 255 / .06); --line: rgb(255 255 255 / .1); --glass: color-mix(in srgb, var(--raised) 94%, transparent); --shade: rgb(0 0 0 / .4);
+  --dock: rgb(0 0 0 / .2); --page: transparent; --card: rgb(255 255 255 / .045); --card-edge: rgb(255 255 255 / .09);
+  --key: 124 92 255; --second: 28 200 190; --lamp-a: rgb(var(--key) / .26); --lamp-b: rgb(var(--second) / .15);
+  --ambient: radial-gradient(52% 58% at 82% 0%, rgb(var(--key) / .26), transparent),
+    radial-gradient(46% 52% at 22% 8%, rgb(var(--second) / .15), transparent), radial-gradient(50% 44% at 60% 104%, rgb(var(--key) / .15), transparent);
+}
+[data-theme="aurora"][data-mode="light"] {
+  --chrome: #dfe1f5; --sheet: #f8f8ff; --raised: #e9eafa; --ink: #171a33; --muted: #50567c;
+  --accent: #5b3fd6; --on-accent: #ffffff; --bad: #a81f3a; --needs: #8a4300;
+  --hover: rgb(20 24 36 / .06); --line: rgb(20 24 36 / .1); --glass: color-mix(in srgb, var(--raised) 94%, transparent); --shade: rgb(0 0 0 / .12);
+  --dock: rgb(255 255 255 / .42); --page: transparent; --card: rgb(255 255 255 / .62); --card-edge: rgb(255 255 255 / .85);
+  --key: 124 92 255; --second: 20 184 176; --lamp-a: rgb(var(--key) / .22); --lamp-b: rgb(var(--second) / .16);
+  --ambient: radial-gradient(52% 58% at 82% 0%, rgb(var(--key) / .22), transparent),
+    radial-gradient(46% 52% at 22% 8%, rgb(var(--second) / .16), transparent), radial-gradient(50% 44% at 60% 104%, rgb(var(--key) / .16), transparent);
+}
+[data-theme="graphite"][data-mode="dark"] {
+  --chrome: #0a0a0b; --sheet: #111113; --raised: #1f1f23; --ink: #f4f4f5; --muted: #a1a1aa;
+  --accent: #f4f4f5; --on-accent: #111113; --bad: #ff8f8f; --needs: #f4f4f5;
+  --hover: rgb(255 255 255 / .06); --line: rgb(255 255 255 / .1); --glass: color-mix(in srgb, var(--raised) 94%, transparent); --shade: rgb(0 0 0 / .4);
+  --dock: rgb(0 0 0 / .2); --page: transparent; --card: rgb(255 255 255 / .045); --card-edge: rgb(255 255 255 / .09);
+  --key: 255 255 255; --second: 255 255 255; --lamp-a: rgb(var(--key) / .05); --lamp-b: rgb(var(--second) / .05);
+  --ambient: linear-gradient(180deg, rgb(var(--key) / .05), transparent 34%);
+}
+[data-theme="graphite"][data-mode="light"] {
+  --chrome: #e8e8ea; --sheet: #fcfcfd; --raised: #eeeef0; --ink: #18181b; --muted: #55555e;
+  --accent: #18181b; --on-accent: #ffffff; --bad: #a81f1f; --needs: #18181b;
+  --hover: rgb(20 24 36 / .06); --line: rgb(20 24 36 / .1); --glass: color-mix(in srgb, var(--raised) 94%, transparent); --shade: rgb(0 0 0 / .12);
+  --dock: rgb(255 255 255 / .42); --page: transparent; --card: rgb(255 255 255 / .62); --card-edge: rgb(255 255 255 / .85);
+  --key: 24 24 27; --second: 24 24 27; --lamp-a: rgb(var(--key) / .05); --lamp-b: rgb(var(--second) / .04);
+  --ambient: linear-gradient(180deg, rgb(var(--key) / .04), transparent 34%);
+}
+[data-theme="clay"][data-mode="dark"] {
+  --chrome: #1a1613; --sheet: #231e1a; --raised: #352d27; --ink: #f7efe6; --muted: #c4b5a5;
+  --accent: #f0a17a; --on-accent: #3a1606; --bad: #ff9a8a; --needs: #f3c26b;
+  --hover: rgb(255 255 255 / .06); --line: rgb(255 255 255 / .1); --glass: color-mix(in srgb, var(--raised) 94%, transparent); --shade: rgb(0 0 0 / .4);
+  --dock: rgb(0 0 0 / .2); --page: transparent; --card: rgb(255 255 255 / .045); --card-edge: rgb(255 255 255 / .09);
+  --key: 214 122 80; --second: 168 130 92; --lamp-a: rgb(var(--key) / .26); --lamp-b: rgb(var(--second) / .15);
+  --ambient: radial-gradient(70% 60% at 100% 0%, rgb(var(--key) / .26), transparent),
+    radial-gradient(60% 60% at 0% 100%, rgb(var(--second) / .15), transparent);
+}
+[data-theme="clay"][data-mode="light"] {
+  --chrome: #e6ddd1; --sheet: #fbf8f3; --raised: #f0e9df; --ink: #2a211a; --muted: #66574a;
+  --accent: #9a441d; --on-accent: #ffffff; --bad: #a3231c; --needs: #7a4f00;
+  --hover: rgb(20 24 36 / .06); --line: rgb(20 24 36 / .1); --glass: color-mix(in srgb, var(--raised) 94%, transparent); --shade: rgb(0 0 0 / .12);
+  --dock: rgb(255 255 255 / .42); --page: transparent; --card: rgb(255 255 255 / .62); --card-edge: rgb(255 255 255 / .85);
+  --key: 214 122 80; --second: 200 170 120; --lamp-a: rgb(var(--key) / .22); --lamp-b: rgb(var(--second) / .16);
+  --ambient: radial-gradient(70% 60% at 100% 0%, rgb(var(--key) / .22), transparent),
+    radial-gradient(60% 60% at 0% 100%, rgb(var(--second) / .16), transparent);
+}
+[data-theme="dusk"][data-mode="dark"] {
+  --chrome: #15101f; --sheet: #1d172b; --raised: #302742; --ink: #f8f0ff; --muted: #bfb0d3;
+  --accent: #ffa98f; --on-accent: #3d1408; --bad: #ff94a4; --needs: #ffd27a;
+  --hover: rgb(255 255 255 / .06); --line: rgb(255 255 255 / .1); --glass: color-mix(in srgb, var(--raised) 94%, transparent); --shade: rgb(0 0 0 / .4);
+  --dock: rgb(0 0 0 / .2); --page: transparent; --card: rgb(255 255 255 / .045); --card-edge: rgb(255 255 255 / .09);
+  --key: 255 126 95; --second: 128 84 214; --lamp-a: rgb(var(--key) / .26); --lamp-b: rgb(var(--second) / .15);
+  --ambient: linear-gradient(200deg, rgb(var(--key) / .26), rgb(var(--second) / .15) 34%, transparent 70%);
+}
+[data-theme="dusk"][data-mode="light"] {
+  --chrome: #ecdfe9; --sheet: #fff9fb; --raised: #f5eaf1; --ink: #2a1a33; --muted: #67526f;
+  --accent: #b0402c; --on-accent: #ffffff; --bad: #a01f3f; --needs: #7d4c00;
+  --hover: rgb(20 24 36 / .06); --line: rgb(20 24 36 / .1); --glass: color-mix(in srgb, var(--raised) 94%, transparent); --shade: rgb(0 0 0 / .12);
+  --dock: rgb(255 255 255 / .42); --page: transparent; --card: rgb(255 255 255 / .62); --card-edge: rgb(255 255 255 / .85);
+  --key: 255 140 110; --second: 170 120 230; --lamp-a: rgb(var(--key) / .22); --lamp-b: rgb(var(--second) / .16);
+  --ambient: linear-gradient(200deg, rgb(var(--key) / .22), rgb(var(--second) / .16) 34%, transparent 70%);
+}
+[data-theme="glacier"][data-mode="dark"] {
+  --chrome: #0a1219; --sheet: #101b25; --raised: #1d2c3a; --ink: #ecf6ff; --muted: #a3b8ca;
+  --accent: #7cd0ff; --on-accent: #05263a; --bad: #ff9c9c; --needs: #ffc074;
+  --hover: rgb(255 255 255 / .06); --line: rgb(255 255 255 / .1); --glass: color-mix(in srgb, var(--raised) 94%, transparent); --shade: rgb(0 0 0 / .4);
+  --dock: rgb(0 0 0 / .2); --page: transparent; --card: rgb(255 255 255 / .045); --card-edge: rgb(255 255 255 / .09);
+  --key: 80 180 255; --second: 120 220 230; --lamp-a: rgb(var(--key) / .26); --lamp-b: rgb(var(--second) / .15);
+  --ambient: radial-gradient(80% 50% at 50% -8%, rgb(var(--key) / .26), transparent),
+    linear-gradient(120deg, transparent 40%, rgb(var(--second) / .15) 52%, transparent 66%);
+}
+[data-theme="glacier"][data-mode="light"] {
+  --chrome: #d5e3ee; --sheet: #f7fbff; --raised: #e5eff7; --ink: #0f1f2c; --muted: #475d70;
+  --accent: #0a6397; --on-accent: #ffffff; --bad: #a3231f; --needs: #874400;
+  --hover: rgb(20 24 36 / .06); --line: rgb(20 24 36 / .1); --glass: color-mix(in srgb, var(--raised) 94%, transparent); --shade: rgb(0 0 0 / .12);
+  --dock: rgb(255 255 255 / .42); --page: transparent; --card: rgb(255 255 255 / .62); --card-edge: rgb(255 255 255 / .85);
+  --key: 80 170 240; --second: 120 210 225; --lamp-a: rgb(var(--key) / .22); --lamp-b: rgb(var(--second) / .16);
+  --ambient: radial-gradient(80% 50% at 50% -8%, rgb(var(--key) / .22), transparent),
+    linear-gradient(120deg, transparent 40%, rgb(var(--second) / .16) 52%, transparent 66%);
+}
+[data-theme="cobalt"][data-mode="dark"] {
+  --chrome: #070a14; --sheet: #0d1220; --raised: #1b2338; --ink: #f1f5ff; --muted: #a5b0cc;
+  --accent: #7da2ff; --on-accent: #04123d; --bad: #ff9090; --needs: #ffe066;
+  --hover: rgb(255 255 255 / .06); --line: rgb(255 255 255 / .1); --glass: color-mix(in srgb, var(--raised) 94%, transparent); --shade: rgb(0 0 0 / .4);
+  --dock: rgb(0 0 0 / .2); --page: transparent; --card: rgb(255 255 255 / .045); --card-edge: rgb(255 255 255 / .09);
+  --key: 40 90 255; --second: 40 90 255; --lamp-a: rgb(var(--key) / .34); --lamp-b: rgb(var(--second) / .1);
+  --ambient: radial-gradient(44% 70% at 96% 6%, rgb(var(--key) / .34), transparent);
+}
+[data-theme="cobalt"][data-mode="light"] {
+  --chrome: #dde4f7; --sheet: #fbfcff; --raised: #e9eefb; --ink: #0b1330; --muted: #48547a;
+  --accent: #1442d6; --on-accent: #ffffff; --bad: #a81b1b; --needs: #7a4a00;
+  --hover: rgb(20 24 36 / .06); --line: rgb(20 24 36 / .1); --glass: color-mix(in srgb, var(--raised) 94%, transparent); --shade: rgb(0 0 0 / .12);
+  --dock: rgb(255 255 255 / .42); --page: transparent; --card: rgb(255 255 255 / .62); --card-edge: rgb(255 255 255 / .85);
+  --key: 40 90 255; --second: 40 90 255; --lamp-a: rgb(var(--key) / .2); --lamp-b: rgb(var(--second) / .1);
+  --ambient: radial-gradient(44% 70% at 96% 6%, rgb(var(--key) / .2), transparent);
+}
+body[data-solid][data-mode] {
+  --page: var(--sheet); --card: transparent; --card-edge: transparent; --dock: transparent; --glass: var(--raised);
+}
+@media (prefers-reduced-transparency: reduce) { [data-mode] { --glass: var(--raised); } }
+@media (prefers-contrast: more) { [data-mode] { --muted: var(--ink); --line: var(--muted); } }
+
+/* App colours: --app is the logo tile, --app-tint colours a row on hover. */
+.app-whatsapp { --app: linear-gradient(160deg, #3fdc6d, #12a84a); --app-tint: #1fbf5b; }
+.app-messenger { --app: linear-gradient(160deg, #1f9bff, #0a5cff 55%, #7a3cff); --app-tint: #0a6cff; }
+.app-instagram { --app: radial-gradient(circle at 28% 108%, #fdd36a 0, #fb7a2f 32%, #dc2b72 62%, #8a35c0); --app-tint: #dc2b72; }
+.app-discord { --app: linear-gradient(160deg, #6f7bf7, #4752d6); --app-tint: #5865f2; }
+.app-outlook { --app: linear-gradient(160deg, #1a93e8, #0a5fb4); }
+.app-gmail { --app: linear-gradient(160deg, #f2604f, #d2352a); }
+.app-teams { --app: linear-gradient(160deg, #7b83eb, #4b53bc); --app-tint: #6169d6; }
+.app-meet { --app: linear-gradient(160deg, #14b866, #00805a); --app-tint: #12a866; }
+.app-telegram { --app: linear-gradient(160deg, #37bbfe, #0f87c9); --app-tint: #229ed9; }
+.app-outlook, .app-outlook-work { --app-tint: #1a7fd4; }
+.app-gmail { --app-tint: #e2483d; }
+.app-yahoo { --app: linear-gradient(160deg, #8b35ff, #5f01d1); --app-tint: #7d2eff; }
+.app-icloud { --app: linear-gradient(160deg, #5cc3fb, #1f7fe8); --app-tint: #3a9df2; }
+.app-proton { --app: linear-gradient(160deg, #8f6bff, #5a35d6); --app-tint: #7a55f0; }
+.app-signal { --app: linear-gradient(160deg, #5b7cfa, #3040e8); --app-tint: #4a63f5; }
+.app-slack { --app: linear-gradient(160deg, #6b2a6d, #40123f); --app-tint: #a5479f; }
+
+/* Dawsha's two papers, then Astra's own two. */
+[data-theme="paper"][data-mode="light"] {
+  --chrome: #f6f7f9; --sheet: #ffffff; --raised: #f0f2f5;
+  --ink: #151b23; --muted: #4d5b6c; --accent: #007451; --on-accent: #ffffff;
+  --bad: #a8231b; --needs: #a45208;
+  --hover: rgb(21 27 35 / .055); --line: #d0d7e1;
+  --glass: #ffffff; --shade: rgb(46 38 22 / .08);
+  --dock: #e9edf2; --page: transparent; --card: var(--sheet); --card-edge: var(--line);
+  --lamp-a: transparent; --lamp-b: transparent;
+  --ambient:
+    repeating-linear-gradient(0deg, rgb(77 91 108 / .045) 0 1px, transparent 1px 32px),
+    linear-gradient(105deg, #fffaf0, #fffdf8);
+}
+
+[data-theme="paper"][data-mode="dark"] {
+  --chrome: #1c1b18; --sheet: #24231f; --raised: #31302a;
+  --ink: #f6f2e7; --muted: #bcbab0; --accent: #77d9b9; --on-accent: #06291d;
+  --bad: #ff9287; --needs: #ffb35f;
+  --hover: rgb(246 242 231 / .06); --line: #45443e;
+  --glass: #2c2b26; --shade: rgb(12 10 6 / .24);
+  --dock: var(--chrome); --page: transparent; --card: var(--raised); --card-edge: var(--line);
+  --lamp-a: transparent; --lamp-b: transparent;
+  --ambient:
+    repeating-linear-gradient(0deg, rgb(246 242 231 / .035) 0 1px, transparent 1px 32px),
+    linear-gradient(105deg, #26241f, var(--sheet));
+}
+
+[data-theme="slate-paper"][data-mode="light"] {
+  --chrome: #dce2e9; --sheet: #f6f8fb; --raised: #e6ebf1;
+  --ink: #1b1f24; --muted: #475462; --accent: #076744; --on-accent: #ffffff;
+  --bad: #a02d23; --needs: #934307;
+  --hover: rgb(27 31 36 / .055); --line: #c1cad5;
+  --glass: var(--sheet); --shade: rgb(20 23 27 / .09);
+  --dock: var(--chrome); --page: transparent; --card: var(--sheet); --card-edge: var(--line);
+  --lamp-a: transparent; --lamp-b: transparent;
+  --ambient:
+    repeating-linear-gradient(90deg, rgb(59 66 76 / .025) 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(0deg, rgb(59 66 76 / .04) 0 1px, transparent 1px 24px),
+    linear-gradient(var(--sheet), var(--sheet));
+}
+
+[data-theme="slate-paper"][data-mode="dark"] {
+  --chrome: #1b1f24; --sheet: #252a31; --raised: #30363e;
+  --ink: #dadfe5; --muted: #a4aeba; --accent: #45c28d; --on-accent: #07140e;
+  --bad: #f07d72; --needs: #f29c5a;
+  --hover: rgb(218 223 229 / .065); --line: #3b424c;
+  --glass: #2c3239; --shade: rgb(9 11 14 / .24);
+  --dock: #14171b; --page: transparent; --card: #1e2227; --card-edge: var(--line);
+  --lamp-a: transparent; --lamp-b: transparent;
+  --ambient:
+    repeating-linear-gradient(90deg, rgb(164 174 186 / .022) 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(0deg, rgb(164 174 186 / .035) 0 1px, transparent 1px 24px),
+    linear-gradient(var(--sheet), var(--sheet));
+}
+
+[data-theme="cherry"][data-mode="light"] {
+  --chrome: #f1d7df; --sheet: #fff7fa; --raised: #f7e4eb;
+  --ink: #341121; --muted: #704153; --accent: #a10949; --on-accent: #ffffff;
+  --bad: #a32a13; --needs: #795400;
+  --hover: rgb(128 8 55 / .07); --line: #e3bccb;
+  --glass: rgb(255 247 250 / .96); --shade: rgb(87 7 38 / .14);
+  --dock: rgb(255 242 248 / .38); --page: var(--sheet); --card: #ffffff; --card-edge: var(--line);
+  --lamp-a: rgb(255 87 139 / .33); --lamp-b: rgb(246 167 89 / .21);
+}
+
+[data-theme="cherry"][data-mode="dark"] {
+  --chrome: #1b0811; --sheet: #280e1b; --raised: #411d2c;
+  --ink: #fff1f6; --muted: #d6acbc; --accent: #ff84b4; --on-accent: #38051b;
+  --bad: #ff9079; --needs: #ffd05c;
+  --hover: rgb(255 202 223 / .08); --line: #5c2c41;
+  --glass: rgb(58 23 40 / .96); --shade: rgb(15 0 7 / .44);
+  --dock: rgb(30 4 16 / .5); --page: var(--sheet); --card: var(--raised); --card-edge: var(--line);
+  --lamp-a: rgb(228 22 93 / .35); --lamp-b: rgb(254 134 54 / .14);
+}
+
+[data-theme="volt"][data-mode="light"] {
+  --chrome: #e0e5d1; --sheet: #fafcf3; --raised: #e9eedc;
+  --ink: #191d12; --muted: #4e5641; --accent: #486300; --on-accent: #ffffff;
+  --bad: #a02a0b; --needs: #aa0061;
+  --hover: rgb(48 63 8 / .07); --line: #c6cfb3;
+  --glass: rgb(250 252 243 / .96); --shade: rgb(32 40 7 / .14);
+  --dock: rgb(220 230 192 / .55); --page: transparent; --card: var(--sheet); --card-edge: var(--line);
+  --lamp-a: rgb(191 237 45 / .36); --lamp-b: transparent;
+  --ambient: linear-gradient(115deg, #ebf6c6, var(--sheet) 36% 84%, #f0f5df 84%);
+}
+
+[data-theme="volt"][data-mode="dark"] {
+  --chrome: #10120e; --sheet: #191c16; --raised: #2b3024;
+  --ink: #f4f8e9; --muted: #b6bfa7; --accent: #c0f43e; --on-accent: #192300;
+  --bad: #ff946c; --needs: #ff83c5;
+  --hover: rgb(202 255 80 / .08); --line: #414936;
+  --glass: rgb(39 44 32 / .96); --shade: rgb(5 7 1 / .4);
+  --dock: rgb(12 15 8 / .66); --page: transparent; --card: var(--raised); --card-edge: var(--line);
+  --lamp-a: rgb(164 236 17 / .19); --lamp-b: transparent;
+  --ambient: linear-gradient(115deg, #2b3616, var(--sheet) 36% 84%, #20251a 84%);
+}

@@ -1,0 +1,71 @@
+.cc-companion { position: relative; display: inline-block; width: var(--cc-size); height: var(--cc-size); --cc-lx: 0px; --cc-ly: 0px; }
+.cc-character { all: unset; display: block; cursor: pointer; border-radius: 12px; }
+.cc-companion .cc-character:is(:hover, :active) { background: none; transform: none; }
+.cc-character:focus-visible { outline: 3px solid var(--accent, #00766d); outline-offset: 2px; }
+.cc-hop, .cc-breath { display: block; }
+.cc-companion svg { display: block; overflow: visible; direction: ltr; }
+.cc-shadow {
+  position: absolute; left: 14%; right: 6%; bottom: 1%; height: 9%; pointer-events: none;
+  background: radial-gradient(closest-side, var(--companion-shadow, rgb(0 0 0 / 0.18)), transparent);
+}
+.cc-look-both { transform: translate(var(--cc-lx), var(--cc-ly)); }
+.cc-look-x { transform: translate(var(--cc-lx), 0px); }
+
+/* In small steps: at this size it looks the same, and a computer redraws him 8 times a second, not 60. */
+.cc-breath { animation: cc-breath 3s steps(6) infinite; }
+.cc-companion[data-mood="sleeping"] .cc-breath { animation-duration: 4.5s; }
+.cc-wave { animation: cc-wave 3s steps(20) infinite alternate; }
+.cc-type { animation: cc-type 1.5s steps(10) infinite alternate; }
+.cc-type-other { animation-direction: alternate-reverse; }
+.cc-sway { animation: cc-sway 1.2s steps(10) infinite alternate; }
+.cc-sway-side { transform-origin: 46px 112px; }
+.cc-sway-up { transform-origin: 80px 114px; }
+.cc-sway-sit { transform-origin: 82px 108px; }
+.cc-companion[data-paused] * { animation-play-state: paused !important; }
+
+.cc-more {
+  position: absolute; top: 0; inset-inline-end: 0; width: 28px; height: 28px; padding: 0; border-radius: 50%;
+  border: 1px solid var(--edge, #c9d8da); background: var(--surface, #fff); color: var(--text, #152e35);
+  font: 600 16px/1 "Segoe UI", sans-serif; cursor: pointer; opacity: 0;
+}
+.cc-companion:hover .cc-more, .cc-companion:focus-within .cc-more, .cc-more[aria-expanded="true"] { opacity: 1; }
+.cc-more:focus-visible { outline: 3px solid var(--accent, #00766d); outline-offset: 1px; }
+@media (hover: none) { .cc-more { opacity: 1; } }
+
+.cc-menu {
+  position: absolute; z-index: 20; top: 0; inset-inline-end: calc(100% + 6px); display: flex; flex-direction: column;
+  min-width: 200px; padding: 6px; border-radius: 12px; border: 1px solid var(--edge, #c9d8da);
+  background: var(--surface, #fff); color: var(--text, #152e35); box-shadow: 0 10px 30px rgb(6 25 31 / 0.22);
+}
+.cc-menu button {
+  border: 0; background: none; color: inherit; font: inherit; justify-content: flex-start; text-align: start; white-space: nowrap;
+  padding: 8px 12px; border-radius: 8px; cursor: pointer;
+}
+.cc-menu button:hover, .cc-menu button:focus-visible {
+  outline: 2px solid var(--accent, #00766d); outline-offset: -2px;
+}
+
+.cc-hearts { position: absolute; inset: 0; pointer-events: none; }
+.cc-hearts > span {
+  position: absolute; top: 14%; font-size: calc(var(--cc-size) * 0.14); color: #ff9fb2; opacity: 0;
+  animation: cc-heart 1.1s ease-out forwards;
+}
+.cc-hearts > span:nth-child(1) { left: 26%; --cc-drift: -18px; }
+.cc-hearts > span:nth-child(2) { left: 52%; --cc-drift: 6px; }
+.cc-hearts > span:nth-child(3) { left: 70%; --cc-drift: 20px; }
+
+@keyframes cc-breath { 0%, 50%, 100% { translate: 0 0; } 25% { translate: 0 -1.17%; } 75% { translate: 0 1.17%; } }
+@keyframes cc-wave { from { translate: -2.25px 0; } to { translate: 2.25px 0; } }
+@keyframes cc-type { from { translate: 0 -1.5px; } to { translate: 0 1.5px; } }
+@keyframes cc-sway { from { rotate: 0rad; } to { rotate: 0.12rad; } }
+@keyframes cc-heart {
+  0% { opacity: 0; translate: 0 0; scale: 0.4; }
+  15% { opacity: 1; }
+  100% { opacity: 0; translate: var(--cc-drift) -64px; scale: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-companion * { animation: none !important; }
+  .cc-look-both, .cc-look-x { transform: none; }
+}
+.cc-companion[data-still] * { animation: none !important; }
